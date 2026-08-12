@@ -1,0 +1,16 @@
+{
+  "allowed_hosts": ["agents.example.com", "*.agents.example.com"],
+  "allowed_protocol_versions": ["1.0"],
+  "allowed_bindings": ["JSONRPC", "HTTP+JSON", "GRPC"],
+  "allowed_required_extensions": ["https://extensions.example.com/audit/v1"],
+  "allowed_signature_algorithms": ["ES256", "ES384", "EdDSA", "PS256", "PS384", "PS512", "RS256", "RS384", "RS512"],
+  "allow_private_networks": false,
+  "allow_http": false,
+  "require_security": true,
+  "require_signatures": true,
+  "require_signature_kid": true,
+  "block_prompt_injection": true,
+  "allow_new_skills": false,
+  "max_skills": 10,
+  "max_description_chars": 1000
+}

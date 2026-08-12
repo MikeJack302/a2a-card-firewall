@@ -1,0 +1,66 @@
+{
+  "name": "Treasury Review Agent",
+  "description": "Reviews invoices against approved purchase orders and returns a structured recommendation.",
+  "supportedInterfaces": [
+    {
+      "url": "https://treasury.agents.example.com/a2a",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "url": "https://www.example.com/ai-agents",
+    "organization": "Example Finance"
+  },
+  "version": "1.3.0",
+  "documentationUrl": "https://docs.example.com/treasury-agent",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "extendedAgentCard": false,
+    "extensions": [
+      {
+        "uri": "https://extensions.example.com/trace/v1",
+        "description": "Adds trace correlation identifiers.",
+        "required": false
+      }
+    ]
+  },
+  "securitySchemes": {
+    "finance-oauth": {
+      "oauth2SecurityScheme": {
+        "description": "Short-lived workload credentials.",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "https://identity.example.com/oauth/token",
+            "scopes": {"invoice.review": "Review invoices"}
+          }
+        },
+        "oauth2MetadataUrl": "https://identity.example.com/.well-known/oauth-authorization-server"
+      }
+    }
+  },
+  "securityRequirements": [
+    {"finance-oauth": ["invoice.review"]}
+  ],
+  "defaultInputModes": ["application/json", "text/plain"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    {
+      "id": "invoice-review",
+      "name": "Invoice review",
+      "description": "Compares one invoice with an approved purchase order and returns validation findings.",
+      "tags": ["finance", "invoice", "review"],
+      "examples": ["Review invoice INV-1042 against purchase order PO-882."],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"],
+      "securityRequirements": [{"finance-oauth": ["invoice.review"]}]
+    }
+  ],
+  "signatures": [
+    {
+      "protected": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImRlbW8ta2V5LTEiLCJ0eXAiOiJhMmEtY2FyZCtqd3MifQ",
+      "signature": "MEUCIQDdemoSignatureOnlyNotCryptographicallyValid"
+    }
+  ]
+}
