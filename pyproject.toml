@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a2a-card-firewall"
+version = "0.1.0"
+description = "Offline security and capability-drift gates for A2A Agent Cards"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "MikeJack302"}]
+dependencies = []
+
+[project.scripts]
+a2a-card-firewall = "a2afirewall.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["a2afirewall*"]
